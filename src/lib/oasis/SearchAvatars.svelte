@@ -1,4 +1,5 @@
 <script lang="ts">
+import { API_URL } from "./oasisStore"
   import { OASISClient } from '@oasisomniverse/web4-api'
   interface AvatarResult { id: string; username: string; firstName: string; lastName: string; karma: number }
   let query = '', loading = false, error = '', searched = false
@@ -7,7 +8,7 @@
     if (!query.trim()) return
     loading = true; error = ''; searched = false; results = []
     try {
-      const oasis = new OASISClient({ baseUrl: 'https://api.web4.oasisomniverse.one' })
+      const oasis = new OASISClient({ baseUrl: API_URL })
       const res: any = await (oasis.avatar as any).searchAvatars({ searchQuery: query })
       results = Array.isArray(res?.result) ? res.result : []
       searched = true
