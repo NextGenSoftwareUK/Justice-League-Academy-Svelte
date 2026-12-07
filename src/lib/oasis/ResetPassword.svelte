@@ -1,4 +1,5 @@
 <script lang="ts">
+import { API_URL } from "./oasisStore"
   import { createEventDispatcher } from 'svelte'
   import { OASISClient } from '@oasisomniverse/web4-api'
   const dispatch = createEventDispatcher<{ switchTo: 'login' }>()
@@ -8,7 +9,7 @@
     if (password !== confirmPassword) { error = 'Passwords do not match.'; return }
     if (password.length < 6) { error = 'Password must be at least 6 characters.'; return }
     loading = true; error = ''
-    try { const oasis = new OASISClient({ baseUrl: 'https://api.web4.oasisomniverse.one' }); await (oasis.auth as any).resetPassword({ password }); done = true }
+    try { const oasis = new OASISClient({ baseUrl: API_URL }); await (oasis.auth as any).resetPassword({ password }); done = true }
     catch (e: any) { error = e?.message ?? 'Reset failed. Please try again.' } finally { loading = false }
   }
 </script>

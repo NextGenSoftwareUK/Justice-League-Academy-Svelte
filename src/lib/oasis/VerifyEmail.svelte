@@ -1,9 +1,10 @@
 <script lang="ts">
+import { API_URL } from "./oasisStore"
   import { OASISClient } from '@oasisomniverse/web4-api'
   let loading = false, error = '', sent = false
   async function resend() {
     loading = true; error = ''; sent = false
-    try { const oasis = new OASISClient({ baseUrl: 'https://api.web4.oasisomniverse.one' }); await (oasis.auth as any).resendVerificationEmail(); sent = true }
+    try { const oasis = new OASISClient({ baseUrl: API_URL }); await (oasis.auth as any).resendVerificationEmail(); sent = true }
     catch (e: any) { error = e?.message ?? 'Failed to resend.' } finally { loading = false }
   }
 </script>
